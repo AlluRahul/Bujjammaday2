@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Good Morning Bujjamma ☀️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #53351f;
+  background:
+    linear-gradient(
+      180deg,
+      #79c9f4 0%,
+      #b9e7ff 35%,
+      #fff3c9 72%,
+      #f5cf88 100%
+    );
+}
+
+/* SUN */
+.sun {
+  position: fixed;
+  top: 7vh;
+  right: 9vw;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: #fff4a8;
+  box-shadow:
+    0 0 35px #fff3a8,
+    0 0 100px #ffd86a88;
+  animation: sun 5s ease-in-out infinite;
+}
+
+@keyframes sun {
+  50% {
+    transform: translateY(9px);
+    box-shadow:
+      0 0 50px #fff4a8,
+      0 0 130px #ffd86aaa;
+  }
+}
+
+/* CLOUDS */
+.cloud {
+  position: fixed;
+  color: #ffffff99;
+  font-size: 70px;
+  white-space: nowrap;
+  animation: cloud 32s linear infinite;
+  z-index: 1;
+}
+
+.c1 {
+  top: 17%;
+  left: -180px;
+}
+
+.c2 {
+  top: 34%;
+  left: -280px;
+  font-size: 52px;
+  animation-duration: 43s;
+  animation-delay: -16s;
+}
+
+@keyframes cloud {
+  to {
+    transform: translateX(125vw);
+  }
+}
+
+/* BIRDS */
+.birds {
+  position: fixed;
+  top: 22%;
+  left: 13%;
+  color: #765e49;
+  font-size: 22px;
+  letter-spacing: 18px;
+  opacity: .65;
+}
+
+/* GRASS */
+.grass {
+  position: fixed;
+  bottom: -35px;
+  left: -5%;
+  width: 110%;
+  height: 110px;
+  background: linear-gradient(#9dbb69, #75974d);
+  border-radius: 50% 50% 0 0;
+  opacity: .65;
+  z-index: 1;
+}
+
+/* SCREEN */
+.screen {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+/* MAIN CARD */
+.card {
+  width: min(760px, 94vw);
+  text-align: center;
+  padding: 45px 25px;
+  background: #fffaf0d9;
+  border: 1px solid #ffffffbb;
+  border-radius: 32px;
+  box-shadow: 0 25px 80px #76552e35;
+  backdrop-filter: blur(12px);
+}
+
+/* FLOWER */
+.flower {
+  font-size: 70px;
+  animation: float 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* TEXT */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #a36c38;
+}
+
+h1 {
+  font-size: clamp(37px, 9vw, 68px);
+  margin: 13px 0;
+  color: #633f27;
+}
+
+.subtitle {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #775a40;
+}
+
+/* BUTTONS */
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 29px;
+  margin: 8px;
+  font: 16px Georgia, serif;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.yes {
+  background: #d9964f;
+  color: white;
+  box-shadow: 0 8px 25px #b9783d44;
+}
+
+.no {
+  background: #ffffff99;
+  color: #76583e;
+  border: 1px solid #b98b5a55;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* NO MESSAGE */
+.plea {
+  margin-top: 22px;
+  line-height: 1.8;
+  color: #795b41;
+}
+
+/* LETTER */
+#letterScreen {
+  align-items: flex-start;
+  padding-top: 35px;
+}
+
+.letter {
+  width: min(870px, 95vw);
+  padding: 42px 31px 55px;
+  background: #fffdf6;
+  color: #3f3025;
+  border-radius: 9px;
+  box-shadow: 0 25px 80px #75552f44;
+  position: relative;
+  border-top: 7px solid #e1a057;
+}
+
+.letter:before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid #c99b683d;
+  pointer-events: none;
+}
+
+/* LETTER HEADER */
+.letterTop {
+  position: relative;
+  text-align: center;
+  color: #a66b32;
+}
+
+.letterTop .icon {
+  font-size: 30px;
+}
+
+.letterTop h2 {
+  margin: 6px 0;
+  font-size: 30px;
+}
+
+.letterTop p {
+  margin: 0 0 28px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a68a6c;
+}
+
+/* TYPING LETTER */
+#typed {
+  position: relative;
+  white-space: pre-wrap;
+  font-size: 18px;
+  line-height: 1.95;
+  text-align: left;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #a66b32;
+  vertical-align: -2px;
+  animation: blink .8s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.progress {
+  text-align: center;
+  margin-top: 22px;
+  color: #9b8064;
+  font-size: 12px;
+}
+
+.end {
+  margin-top: 38px;
+  text-align: center;
+  font-size: 25px;
+  color: #a66b32;
+  font-weight: bold;
+}
+
+.signature {
+  text-align: center;
+  margin-top: 12px;
+  color: #7f6954;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+  .card {
+    padding: 34px 18px;
+  }
+
+  .letter {
+    padding: 31px 21px 42px;
+  }
+
+  #typed {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .sun {
+    width: 75px;
+    height: 75px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<div class="cloud c1">
+  ☁️ ☁️
+</div>
+
+<div class="cloud c2">
+  ☁️
+</div>
+
+<div class="birds">
+  ⌁ ᐱ ⌁
+</div>
+
+<div class="grass"></div>
+
+
+<!-- FIRST SCREEN -->
+<section class="screen" id="intro">
+
+  <div class="card">
+
+    <div class="eyebrow">
+      A Little Morning Surprise
+    </div>
+
+    <div class="flower">
+      🌼
+    </div>
+
+    <h1>
+      Good Morning, Bujjamma
+    </h1>
+
+    <div class="subtitle">
+      A fresh morning… a fresh day…<br>
+      and a few words from my heart before your day begins. ☀️🤍
+    </div>
+
+    <button class="yes" onclick="showQuestion()">
+      Open Your Morning Surprise 🌼
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- QUESTION SCREEN -->
+<section class="screen hidden" id="question">
+
+  <div class="card">
+
+    <div class="eyebrow">
+      Before Your Day Begins…
+    </div>
+
+    <div class="flower">
+      ☀️
+    </div>
+
+    <h1>
+      One Little Question…
+    </h1>
+
+    <div class="subtitle">
+      Bujjamma, will you read this morning's little letter? 🤍
+    </div>
+
+    <div>
+
+      <button class="yes" onclick="openLetter()">
+        Yes, I'll Read It ☀️
+      </button>
+
+      <button class="no" onclick="sayNo()">
+        No
+      </button>
+
+    </div>
+
+
+    <div id="plea" class="plea hidden">
+
+      Bujjamma please… 🥺<br>
+
+      Morning kada… oka sari chaduvu na.
+      Ee words anni heart nunchi vachayi. 🤍
+
+      <br>
+
+      <button class="yes" onclick="openLetter()">
+        Sare Bujjodha, Open Cheyyi 🤍
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- LETTER SCREEN -->
+<section class="screen hidden" id="letterScreen">
+
+  <article class="letter">
+
+    <div class="letterTop">
+
+      <div class="icon">
+        ☀️ 🌼
+      </div>
+
+      <h2>
+        A Morning Letter
+      </h2>
+
+      <p>
+        FOR MY BUJJAMMA
+      </p>
+
+    </div>
+
+
+    <div id="typed"></div>
+
+    <span id="cursor" class="cursor"></span>
+
+
+    <div id="ending" class="hidden">
+
+      <div class="end">
+        Good morning, bujjamma. ❤️
+      </div>
+
+      <div class="signature">
+        I hope this little letter makes your morning a little warmer. 🫶🏻
+      </div>
+
+    </div>
+
+
+    <div class="progress" id="progress">
+      Reading…
+    </div>
+
+  </article>
+
+</section>
+
+
+<script>
+
+/* YOUR MORNING LETTER */
+
+const text = `Ninna cheppina words kanna, ivvala morning lo konchem different ga oka vishayam cheppali anipinchindi. ☀️
+
+Nuvvu naa life lo vachina tarvatha naaku oka beautiful realization vachindi…
+
+Morning ante just oka new day start avvadam kaadu.
+Konni saarlu morning ante…
+mana life lo oka person ni gurthucheskoni smile avvadam. 🤍
+
+Oka fresh morning ayina,
+oka busy day ayina,
+mind lo chaala thoughts unna,
+just nitho konchem matladithe chaalu…
+something inside me becomes lighter. 🤍
+
+Nuvvu em extraordinary thing cheyyalsina avasaram kuda ledu.
+
+Nee “Good morning”,
+nee “em chesthunnav?”,
+nee “tinnava?”,
+nee small teasing,
+nee care,
+nee random conversations…
+
+ivanni kalisi naa ordinary day ni kuda oka special day laga feel cheyyistayi. 🥹
+
+Konni people mana life loki vachinappudu mana memories ni create chestharu.
+
+Kaani konni people…
+
+mana ordinary moments ni kuda beautiful memories ga marchadaniki reason aipotharu.
+
+Nuvvu alanti person.
+
+Morning sunlight room loki vachinattu,
+nuvvu naa life loki vachina tarvatha konni dark moments madhyalo kuda oka little brightness vachindi. ☀️❤️
+
+Nenu perfect person kaadani naaku telusu.
+
+Naa moods untayi,
+naa mistakes untayi,
+sometimes unnecessary overthinking kuda untundi.
+
+Kaani naa imperfections madhyalo kuda nannu ardham cheskune oka person undadam…
+
+adi naaku chaala precious. ❤️
+
+Bujjamma, nee tho unna bond ni oka word lo explain cheyyadam kashtam.
+
+Friend ani cheppina complete kaadu.
+Family ani cheppina complete kaadu.
+Love ani cheppina kuda, naa feeling motham aa oka word lo fit avvadu.
+
+Because nuvvu naa life lo oka relationship label kanna…
+
+oka feeling.
+Oka comfort.
+Oka smile.
+Oka peaceful corner.
+Oka morning thought.
+Oka person tho matladalani anipinche reason.
+
+And sometimes…
+
+without saying anything,
+just knowing that you are there…
+
+adi kuda enough. 🥹🤍
+
+Bangaru thalli,
+nuvvu naa life lo entha special place occupy chesavo,
+maybe nenu every day cheppalenu.
+
+But I hope one day,
+nuvvu naa eyes lo chusi,
+
+“Rahul, nenu neeku entha important?”
+
+ani adigithe…
+
+naa answer words lo kaadu,
+
+naa entire life lo kanipinchali.
+
+Bujjodha,
+nee smile ki reason avvali ani korukune days untayi.
+
+Nee bad day lo konchem happiness ivvali ani anipinche moments untayi.
+
+Nee dreams ni respect chesi,
+nee happiness ni celebrate cheyyali ani anipistundi.
+
+Because caring for someone is not only about saying “I love you.”
+
+Sometimes it is simply…
+
+“I am here.”
+
+And bujjamma…
+
+I want you to know that. 🤍
+
+Whatever today brings,
+whatever today changes,
+whatever new chapters life writes…
+
+ee roju morning lo nenu cheppalanukunna oka beautiful line:
+
+“You came into my life unexpectedly,
+and somehow became one of the most beautiful parts of it.” ❤️
+
+Thank you for every small conversation.
+
+Thank you for every time you cared.
+
+Thank you for every time you understood.
+
+Thank you for simply being there.
+
+Good morning, my precious bujjamma. ☀️🤍
+
+Another beautiful day will begin…
+
+but before your day gets busy,
+I just wanted you to know—
+
+you matter to me.
+
+A lot.
+
+More than these words can ever explain. 🫶🏻
+
+☀️ Ending
+
+Good morning to the world…
+
+but a special place in my heart is always yours. 🤍`;
+
+
+/* SHOW QUESTION */
+
+function showQuestion() {
+
+  document.getElementById("intro")
+    .classList.add("hidden");
+
+  document.getElementById("question")
+    .classList.remove("hidden");
+
+}
+
+
+/* NO BUTTON */
+
+function sayNo() {
+
+  document.getElementById("plea")
+    .classList.remove("hidden");
+
+}
+
+
+/* OPEN LETTER */
+
+function openLetter() {
+
+  document.getElementById("question")
+    .classList.add("hidden");
+
+  document.getElementById("letterScreen")
+    .classList.remove("hidden");
+
+  typeLetter();
+
+}
+
+
+/* TYPE LETTER LINE BY LINE */
+
+function typeLetter() {
+
+  let i = 0;
+
+  const target =
+    document.getElementById("typed");
+
+  const cursor =
+    document.getElementById("cursor");
+
+
+  function next() {
+
+    if (i < text.length) {
+
+      target.textContent += text[i];
+
+      i++;
+
+      if (i % 70 === 0) {
+
+        document.getElementById("progress")
+          .textContent =
+          "Reading… " +
+          Math.round((i / text.length) * 100) +
+          "%";
+
+      }
+
+      setTimeout(next, 20);
+
+    } else {
+
+      cursor.style.display = "none";
+
+      document.getElementById("progress")
+        .textContent =
+        "You reached the end. 🤍";
+
+      document.getElementById("ending")
+        .classList.remove("hidden");
+
+      setTimeout(() => {
+
+        document.getElementById("ending")
+          .scrollIntoView({
+            behavior: "smooth"
+          });
+
+      }, 250);
+
+    }
+
+  }
+
+  next();
+
+}
+
+</script>
+
+</body>
+  </html>
